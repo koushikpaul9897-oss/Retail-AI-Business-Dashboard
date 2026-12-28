@@ -1,0 +1,11 @@
+flowchart LR
+  U[Manager] -- CSV --> P1((1. Clean<br/>data))
+  P1 --> D1[(D1 Sales<br/>data)]
+  D1 --> P2((2. Analyse<br/>KPIs))
+  D1 --> P3((3. Forecast<br/>sales))
+  P2 --> P4((4. Advise<br/>actions))
+  P3 --> P4
+  P2 --> P5((5. Show<br/>dashboard))
+  P3 --> P5
+  P4 --> P5
+  P5 --> V[Manager]

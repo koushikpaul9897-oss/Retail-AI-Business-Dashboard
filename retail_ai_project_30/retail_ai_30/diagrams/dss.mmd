@@ -1,0 +1,6 @@
+flowchart TB
+  U([Decision Maker]) <--> UI[User Interface: Streamlit]
+  UI <--> M[Model Management: ML and KPI calculations]
+  UI <--> K[Knowledge Base: Business rules]
+  M <--> DB[(Data Management: Sales data)]
+  K <--> M

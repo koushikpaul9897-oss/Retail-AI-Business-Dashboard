@@ -1,0 +1,10 @@
+flowchart TB
+  subgraph R1[Preparation]
+    direction LR
+    A[Raw data] --> B[Cleaning] --> C[Feature<br/>creation] --> D[Time-based<br/>split]
+  end
+  subgraph R2[Modelling]
+    direction LR
+    E[Fit on<br/>training set] --> H[Evaluate on<br/>test set] --> I[Compare<br/>models] --> J[Forecast]
+  end
+  R1 --> R2

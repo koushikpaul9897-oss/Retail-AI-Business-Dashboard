@@ -1,0 +1,18 @@
+flowchart LR
+  M[Actor: Business Manager]
+  A[Actor: Data Analyst]
+  subgraph System
+    U1([Upload dataset])
+    U2([Filter by region])
+    U3([View KPIs and charts])
+    U4([View sales forecast])
+    U5([View recommendations])
+    U6([Evaluate models])
+  end
+  M --- U1
+  M --- U2
+  M --- U3
+  M --- U4
+  M --- U5
+  A --- U1
+  A --- U6

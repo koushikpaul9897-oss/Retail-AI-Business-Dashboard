@@ -1,0 +1,15 @@
+flowchart TB
+  subgraph R1[Input and processing]
+    direction LR
+    A[Data sources:<br/>CSV and Excel] --> B[Data layer:<br/>load and validate] --> C[Processing layer:<br/>Pandas, NumPy]
+  end
+  subgraph R2[Analysis]
+    direction LR
+    D[Analytics layer:<br/>KPIs and EDA]
+    E[AI layer:<br/>scikit-learn models]
+  end
+  subgraph R3[Decision and presentation]
+    direction LR
+    F[Decision layer:<br/>business rules] --> G[Presentation layer:<br/>Streamlit] --> H([Business<br/>manager])
+  end
+  R1 --> R2 --> R3

@@ -1,0 +1,17 @@
+flowchart LR
+  subgraph A1[1. Prepare]
+    direction TB
+    S([Start]) --> A[Collect data] --> B[Load CSV] --> C{Columns present?}
+    C -- No --> X[Show error and reload]
+    C -- Yes --> D[Clean and preprocess]
+  end
+  subgraph A2[2. Model]
+    direction TB
+    E[Explore the data] --> F[Create features] --> G[Train on older months] --> H[Test on latest months] --> I{Beats baseline?}
+    I -- No --> Y[Revise features]
+  end
+  subgraph A3[3. Decide]
+    direction TB
+    J[Forecast next month] --> K[Apply decision rules] --> L[Show dashboard] --> Z([End])
+  end
+  A1 --> A2 --> A3
