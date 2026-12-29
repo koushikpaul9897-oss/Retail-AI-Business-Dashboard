@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Strata — Business Performance &amp; Decision Support</title>
+  <link rel="icon" type="image/svg+xml" href="assets/strata-logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/landing.css">
+</head>
+<body class="landing-page">
+  <header class="landing-nav-wrap" id="landingNavWrap">
+    <div class="landing-nav">
+      <a href="/" class="landing-nav-brand">
+        <img src="assets/strata-logo.svg" alt="Strata logo" width="30" height="30" style="border-radius:7px;display:block;">
+        <div class="brand-text">
+          <span class="brand-name">Strata</span>
+          <span class="brand-sub">Local Analytics</span>
+        </div>
+      </a>
+      <div class="landing-nav-actions">
+        <button class="btn btn-ghost btn-sm" id="themeToggle" type="button">
+          <span id="themeLabel">Dark Mode</span>
+        </button>
+        <a href="/app" class="btn btn-primary btn-sm cta-arrow" style="text-decoration:none;">Get Started <span class="arrow">&rarr;</span></a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="landing-hero">
+      <div class="hero-eyebrow hero-anim" style="--delay:0ms">
+        <span class="hero-dot"></span>
+        <span>100% Local &middot; Powered by Python &amp; Pandas</span>
+      </div>
+      <h1 class="hero-anim" style="--delay:70ms">Understand your business.<br>Make smarter decisions.</h1>
+      <p class="hero-anim" style="--delay:140ms">
+        Upload any sales CSV and instantly unlock revenue analytics, profitability margins,
+        statistical forecasting, automated business insights, PDF reports, and a local
+        conversational BI assistant — with zero external AI APIs.
+      </p>
+      <div class="hero-actions hero-anim" style="--delay:210ms">
+        <a href="/app" class="btn btn-primary btn-lg cta-arrow">Get Started <span class="arrow">&rarr;</span></a>
+        <a href="#features" class="btn btn-secondary btn-lg">Explore Capabilities</a>
+      </div>
+    </section>
+
+    <!-- Interactive Preview Frame -->
+    <div class="hero-preview-wrap hero-anim" style="--delay:280ms">
+      <div class="hero-preview" id="heroPreview">
+        <div class="preview-topbar">
+          <div class="preview-dots">
+            <span class="preview-dot"></span>
+            <span class="preview-dot"></span>
+            <span class="preview-dot"></span>
+          </div>
+          <div class="preview-tabs" role="tablist" aria-label="Workspace preview tabs">
+            <button class="preview-tab active" role="tab" aria-selected="true" data-preview="overview" type="button">Overview</button>
+            <button class="preview-tab" role="tab" aria-selected="false" data-preview="forecast" type="button">Forecast</button>
+            <button class="preview-tab" role="tab" aria-selected="false" data-preview="assistant" type="button">Assistant</button>
+          </div>
+          <span class="preview-tag">Interactive Preview</span>
+        </div>
+
+        <!-- Tab 1: Overview -->
+        <div class="preview-panel active" id="panel-overview">
+          <div class="preview-body">
+            <div class="preview-metric">
+              <div class="preview-metric-label">Revenue Index</div>
+              <div class="preview-metric-val" data-count="142.8" data-suffix="%">0%</div>
+              <div class="preview-metric-sub">Calculated from uploaded CSV</div>
+            </div>
+            <div class="preview-metric">
+              <div class="preview-metric-label">Gross Margin</div>
+              <div class="preview-metric-val" data-count="28.4" data-suffix="%">0%</div>
+              <div class="preview-metric-sub">Auto-derived profit ratios</div>
+            </div>
+            <div class="preview-metric">
+              <div class="preview-metric-label">Mapped Fields</div>
+              <div class="preview-metric-val" data-count="12" data-suffix=" cols" data-decimals="0">0</div>
+              <div class="preview-metric-sub">Smart schema detection</div>
+            </div>
+            <div class="preview-chart-span">
+              <div class="preview-chart-head">
+                <span>Monthly Revenue Distribution</span>
+                <span class="preview-hover-readout" id="barReadout">Hover a bar to inspect</span>
+              </div>
+              <div class="bar-group" id="previewBars">
+                <button class="bar-mock muted" type="button" style="--h:36%" data-label="Month 1" data-value="Index 36"></button>
+                <button class="bar-mock muted" type="button" style="--h:52%" data-label="Month 2" data-value="Index 52"></button>
+                <button class="bar-mock muted" type="button" style="--h:44%" data-label="Month 3" data-value="Index 44"></button>
+                <button class="bar-mock" type="button" style="--h:68%" data-label="Month 4" data-value="Index 68"></button>
+                <button class="bar-mock" type="button" style="--h:61%" data-label="Month 5" data-value="Index 61"></button>
+                <button class="bar-mock" type="button" style="--h:82%" data-label="Month 6" data-value="Index 82"></button>
+                <button class="bar-mock" type="button" style="--h:75%" data-label="Month 7" data-value="Index 75"></button>
+                <button class="bar-mock" type="button" style="--h:96%" data-label="Month 8" data-value="Index 96"></button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 2: Forecast -->
+        <div class="preview-panel" id="panel-forecast">
+          <div class="preview-forecast">
+            <div class="preview-chart-head" style="margin-bottom:16px;">
+              <span>Linear Trend Projection</span>
+              <span class="preview-hover-readout">Solid: Actual &nbsp;&middot;&nbsp; Dashed: Projected</span>
+            </div>
+            <svg class="forecast-svg" viewBox="0 0 720 190" fill="none" aria-hidden="true">
+              <line x1="0" y1="45" x2="720" y2="45" class="svg-grid" />
+              <line x1="0" y1="95" x2="720" y2="95" class="svg-grid" />
+              <line x1="0" y1="145" x2="720" y2="145" class="svg-grid" />
+              <path class="svg-line-actual" d="M 20 155 L 120 132 L 220 140 L 320 104 L 420 96 L 510 68" />
+              <path class="svg-line-forecast" d="M 510 68 L 580 54 L 645 40 L 705 28" />
+              <circle cx="510" cy="68" r="4.5" class="svg-node" />
+              <circle cx="580" cy="54" r="3.5" class="svg-node muted" />
+              <circle cx="645" cy="40" r="3.5" class="svg-node muted" />
+              <circle cx="705" cy="28" r="3.5" class="svg-node muted" />
+            </svg>
+          </div>
+        </div>
+
+        <!-- Tab 3: Assistant -->
+        <div class="preview-panel" id="panel-assistant">
+          <div class="preview-chat">
+            <div class="mock-msg mock-user">Which product generated the highest revenue?</div>
+            <div class="mock-msg mock-bot">
+              Top product is ranked directly via Pandas aggregation on your uploaded CSV, with follow-up support for <em>&ldquo;How much?&rdquo;</em> and <em>&ldquo;Compare it with the second-best product.&rdquo;</em>
+            </div>
+            <div class="mock-msg mock-user">Identify my biggest business risks.</div>
+            <div class="mock-msg mock-bot">
+              Surfaces negative-margin products, high single-product revenue concentration, and declining monthly trends — strictly from verified calculations.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <section class="landing-section" id="features">
+      <div class="landing-section-head reveal">
+        <h2>Everything you need for local BI</h2>
+        <p>Every calculation happens strictly on your machine inside Python and Pandas. No fake data, no cloud lock-in.</p>
+      </div>
+      <div class="feature-grid">
+        <div class="feature-card reveal" style="--delay:0ms">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          </div>
+          <h3>Intelligent CSV Mapping</h3>
+          <p>Automatically detects revenue, quantity, dates, products, regions, and customers across different CSV schemas — with manual override.</p>
+        </div>
+        <div class="feature-card reveal" style="--delay:60ms">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          </div>
+          <h3>Sales &amp; Profitability</h3>
+          <p>Track daily, monthly, and yearly trends, profit margins, loss-making products, and statistical revenue forecasts.</p>
+        </div>
+        <div class="feature-card reveal" style="--delay:120ms">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          </div>
+          <h3>Local AI Business Assistant</h3>
+          <p>Ask natural-language questions and follow-ups. A local TF-IDF and regex engine calculates verified Pandas answers instantly.</p>
+        </div>
+        <div class="feature-card reveal" style="--delay:180ms">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg>
+          </div>
+          <h3>Automated Insights</h3>
+          <p>Surface revenue concentration risks, thin margins, high-margin opportunities, and prioritized strategic recommendations.</p>
+        </div>
+        <div class="feature-card reveal" style="--delay:240ms">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          </div>
+          <h3>Customer Intelligence</h3>
+          <p>Analyze unique buyers, repeat purchase rates, spend averages, and quartile-based customer segments.</p>
+        </div>
+        <div class="feature-card reveal" style="--delay:300ms">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+          </div>
+          <h3>PDF &amp; CSV Reports</h3>
+          <p>Export executive-ready monochromatic PDF business reports and clean CSV analytical summaries with one click.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="landing-cta reveal">
+      <h2>Ready to analyse your data?</h2>
+      <p>Your CSV never leaves your machine. Launch the workspace and upload a dataset to begin.</p>
+      <a href="/app" class="btn btn-primary btn-lg cta-arrow">Get Started <span class="arrow">&rarr;</span></a>
+    </section>
+  </main>
+
+  <footer class="landing-footer">
+    Strata &middot; v1.0.0 &middot; Python + Flask + Pandas + Scikit-learn &middot; No external AI APIs
+  </footer>
+
+  <script src="js/theme.js"></script>
+  <script src="js/landing.js"></script>
+</body>
+</html>

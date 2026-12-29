@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.venv/
+venv/
+env/
+ENV/
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Environment & secrets
+.env
+.env.local
+
+# OS & editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Runtime uploads & generated reports (keep folder structure)
+business-performance-system/uploads/*
+!business-performance-system/uploads/.gitkeep
+business-performance-system/generated_reports/*
+!business-performance-system/generated_reports/.gitkeep
