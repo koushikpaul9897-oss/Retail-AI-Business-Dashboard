@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1E1B4B"/>
+      <stop offset="100%" stop-color="#0F172A"/>
+    </linearGradient>
+    <linearGradient id="planeTop" x1="16" y1="13" x2="48" y2="30" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#818CF8"/>
+    </linearGradient>
+  </defs>
+  <rect x="0.75" y="0.75" width="62.5" height="62.5" rx="15.25" fill="url(#bgGrad)" stroke="#818CF8" stroke-opacity="0.32" stroke-width="1.5"/>
+  <!-- Three crisp stacked rising strata planes -->
+  <path d="M16 42.5L32 34L48 42.5L32 51L16 42.5Z" fill="#4F46E5" fill-opacity="0.55"/>
+  <path d="M16 32L32 23.5L48 32L32 40.5L16 32Z" fill="#6366F1" fill-opacity="0.88"/>
+  <path d="M16 21.5L32 13L48 21.5L32 30L16 21.5Z" fill="url(#planeTop)"/>
+</svg>
